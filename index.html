@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MolyMarket</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background:#0E1117; }
+</style>
+</head>
+<body class="text-white font-sans">
+
+<nav class="flex justify-between items-center px-8 py-4 border-b border-gray-800">
+  <h1 class="text-2xl font-bold text-green-400">MolyMarket</h1>
+  <button class="bg-green-500 px-4 py-2 rounded-xl hover:bg-green-600">
+    Connect Wallet
+  </button>
+</nav>
+
+<section class="px-8 py-10">
+  <h2 class="text-3xl font-bold mb-2">Trending Markets</h2>
+  <p class="text-gray-400 mb-8">Trade the future. Predict anything.</p>
+
+  <div id="marketContainer" class="grid md:grid-cols-3 gap-6"></div>
+</section>
+
+<script>
+const markets = [
+  {title:"Will Bitcoin hit $100k in 2026?", yes:62},
+  {title:"Will Ethereum ETF be approved?", yes:71},
+  {title:"Will AI replace 30% jobs by 2030?", yes:54}
+];
+
+function renderMarkets(){
+  const container = document.getElementById("marketContainer");
+  container.innerHTML = "";
+
+  markets.forEach((market,index)=>{
+    const no = 100 - market.yes;
+
+    container.innerHTML += `
+    <div class="bg-[#161B22] p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+      <h3 class="text-lg font-semibold mb-4">
+          ${market.title}
+      </h3>
+
+      <div class="w-full bg-gray-800 rounded-full h-3 mb-4">
+        <div class="bg-green-500 h-3 rounded-full" style="width:${market.yes}%"></div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="voteYes(${index})"
+          class="bg-green-500 px-4 py-2 rounded-xl w-1/2 mr-2 hover:bg-green-600">
+          YES ${market.yes}%
+        </button>
+        <button onclick="voteNo(${index})"
+          class="bg-red-500 px-4 py-2 rounded-xl w-1/2 hover:bg-red-600">
+          NO ${no}%
+        </button>
+      </div>
+    </div>`;
+  });
+}
+
+function voteYes(i){
+  if(markets[i].yes < 95){
+    markets[i].yes += 2;
+  }
+  renderMarkets();
+}
+
+function voteNo(i){
+  if(markets[i].yes > 5){
+    markets[i].yes -= 2;
+  }
+  renderMarkets();
+}
+
+renderMarkets();
+</script>
+
+</body>
+</html>
