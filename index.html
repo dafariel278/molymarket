@@ -10,6 +10,7 @@
 </head>
 <body class="text-white font-sans">
 
+<!-- Navbar -->
 <nav class="flex justify-between items-center px-8 py-4 border-b border-gray-800">
   <h1 class="text-2xl font-bold text-green-400">MolyMarket</h1>
   <button class="bg-green-500 px-4 py-2 rounded-xl hover:bg-green-600">
@@ -17,12 +18,24 @@
   </button>
 </nav>
 
+<!-- Header -->
 <section class="px-8 py-10">
   <h2 class="text-3xl font-bold mb-2">Trending Markets</h2>
   <p class="text-gray-400 mb-8">Trade the future. Predict anything.</p>
 
   <div id="marketContainer" class="grid md:grid-cols-3 gap-6"></div>
 </section>
+
+<!-- Modal -->
+<div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+  <div class="bg-[#161B22] p-8 rounded-2xl w-96">
+    <h3 id="modalTitle" class="text-xl font-bold mb-4"></h3>
+    <p class="text-gray-400 mb-6">Demo trading simulation</p>
+    <button onclick="closeModal()" class="bg-gray-700 px-4 py-2 rounded-lg w-full">
+      Close
+    </button>
+  </div>
+</div>
 
 <script>
 const markets = [
@@ -40,7 +53,8 @@ function renderMarkets(){
 
     container.innerHTML += `
     <div class="bg-[#161B22] p-6 rounded-2xl shadow-lg hover:scale-105 transition">
-      <h3 class="text-lg font-semibold mb-4">
+      <h3 onclick="openModal('${market.title}')" 
+          class="text-lg font-semibold mb-4 cursor-pointer hover:text-green-400">
           ${market.title}
       </h3>
 
@@ -74,6 +88,15 @@ function voteNo(i){
     markets[i].yes -= 2;
   }
   renderMarkets();
+}
+
+function openModal(title){
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.add("hidden");
 }
 
 renderMarkets();
